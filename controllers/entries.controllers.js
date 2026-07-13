@@ -4,17 +4,17 @@ const Entry = require("../models/Entry");
 const router = require("express").Router()
 
 router.get('/new', isSignedIn, async (req, res) => {
-    res.render('create-entries.ejs')
+    res.render('entry/create-entries.ejs')
 })
 
 router.get('/me', isSignedIn, async (req, res) => {
     const myEntries = await Entry.find({ owner: req.session.user._id })
-    res.render('my-entries.ejs', { entires: myEntries })
+    res.render('entry/my-entries.ejs', { entires: myEntries })
 })
 
 router.get('/:id', async (req, res) => {
     const entry = await Entry.findById(req.params.id)
-    res.render('edit-entries.ejs', { entry })
+    res.render('entry/edit-entries.ejs', { entry })
 })
 
 router.delete('/:id/delete', async (req, res) => {
@@ -36,7 +36,7 @@ router.put('/:id', async (req, res) => {
 
 router.get('/', async (req, res) => {
     const entries = await Entry.find({ isPublic: true })
-    res.render('all-entries.ejs', { entries })
+    res.render('entry/all-entries.ejs', { entries })
 })
 
 
