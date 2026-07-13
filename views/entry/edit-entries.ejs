@@ -1,0 +1,24 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<body>
+    <h1>Edit Entry</h1>
+    
+     <form action="/entries/<%= entry._id %>?method=PUT" method="post">
+        <label for="title">Title</label>
+        <input value="<%= entry.title %>" type="text" name="title">
+
+        <label for="entryBody">Entry Body</label>
+        <input value="<%= entry.entryBody %>" type="text" name="entryBody">
+
+        <label for="isPublic">Is public</label>
+        <input <%= entry.isPublic ? "checked" : "" %> type="checkbox" name="isPublic">
+
+        <button>Create Entry</button>
+    </form>
+</body>
+</html>

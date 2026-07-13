@@ -1,0 +1,25 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<body>
+    <h1>All users</h1>
+    <% for(let user of users) { %>
+        <p>Username: <%= user.username %></p>
+        <p>Is admin: <%= user.isAdmin %></p>
+
+        <form action="/admin/<%= user._id %>/toggle" method="post">
+            <button><%= user.isAdmin ? "Remove Admin" : "Add Admin" %></button>
+        </form>
+
+        <br>
+        <form action="/admin/<%= user._id %>/delete/?_method=DELETE" method="post">
+            <button>Delete user</button>
+        </form>
+        <hr>
+    <% } %>
+</body>
+</html>

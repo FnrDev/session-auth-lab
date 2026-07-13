@@ -1,0 +1,25 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<body>
+    <h1>All entries</h1>
+    <% for(let entry of entries) { %>
+        <p>Entry title: <%= entry.title %></p>
+        <p>Entry body: <%= entry.entryBody %></p>
+        <% if (entry.owner == user._id) { %>
+            <form action="/entries/<%= entry._id %>/delete/?_method=DELETE" method="post">
+                <button>Delete entry</button>
+            </form>
+
+            <form action="/entries/<%= entry._id %>" method="get">
+                <button>Edit entry</button>
+            </form>
+        <% } %>
+        <hr>
+    <% } %>
+</body>
+</html>
